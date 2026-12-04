@@ -1,0 +1,169 @@
+{
+  "metadata": {
+    "domain": "Diagnosis gangguan koneksi jaringan/internet (rumah dan kampus)",
+    "version": "1.0",
+    "weights_note": "Bobot pakar (cf) adalah estimasi penyusun berdasarkan langkah troubleshooting jaringan yang lazim; belum divalidasi teknisi jaringan.",
+    "references": [
+      "Kurose, J. F., & Ross, K. W. (2021). Computer Networking: A Top-Down Approach (8th ed.). Pearson.",
+      "CompTIA (2021). Network+ N10-008 Exam Objectives, Domain 5: Network Troubleshooting (metodologi troubleshooting).",
+      "Droms, R. (1997). RFC 2131: Dynamic Host Configuration Protocol. IETF.",
+      "Cheshire, S., Aboba, B., & Guttman, E. (2005). RFC 3927: Dynamic Configuration of IPv4 Link-Local Addresses. IETF.",
+      "Mockapetris, P. (1987). RFC 1035: Domain Names - Implementation and Specification. IETF.",
+      "Shortliffe, E. H., & Buchanan, B. G. (1975). A model of inexact reasoning in medicine. Mathematical Biosciences, 23(3-4), 351-379."
+    ]
+  },
+
+  "confidence_scale": [
+    { "label": "Tidak yakin", "value": 0.2 },
+    { "label": "Sedikit yakin", "value": 0.4 },
+    { "label": "Cukup yakin", "value": 0.6 },
+    { "label": "Yakin", "value": 0.8 },
+    { "label": "Sangat yakin", "value": 1.0 }
+  ],
+
+  "certainty_labels": [
+    { "min": 0.8, "label": "Sangat tinggi" },
+    { "min": 0.6, "label": "Tinggi" },
+    { "min": 0.4, "label": "Sedang" },
+    { "min": 0.2, "label": "Rendah" },
+    { "min": 0.0, "label": "Sangat rendah (bukti belum cukup)" }
+  ],
+
+  "symptoms": [
+    { "id": "G01", "text": "Semua perangkat tidak dapat mengakses internet" },
+    { "id": "G02", "text": "Hanya satu perangkat yang tidak dapat mengakses internet" },
+    { "id": "G03", "text": "Lampu indikator internet/WAN pada modem mati atau berwarna merah" },
+    { "id": "G04", "text": "Lampu power modem/router mati total" },
+    { "id": "G05", "text": "WiFi tersambung tetapi muncul tulisan \"Connected, no internet\"" },
+    { "id": "G06", "text": "Sinyal WiFi lemah atau sering terputus" },
+    { "id": "G07", "text": "Ping ke alamat IP publik (mis. 8.8.8.8) berhasil, tetapi nama domain tidak bisa dibuka" },
+    { "id": "G08", "text": "Ping ke gateway/router gagal" },
+    { "id": "G09", "text": "Internet lambat, terutama pada jam sibuk" },
+    { "id": "G10", "text": "Perangkat mendapat IP 169.254.x.x atau muncul pesan \"IP address conflict\"" },
+    { "id": "G11", "text": "Ikon jaringan menampilkan \"Network cable unplugged\" padahal kabel LAN terpasang" },
+    { "id": "G12", "text": "Masalah hanya terjadi lewat WiFi, sedangkan lewat kabel LAN normal" },
+    { "id": "G13", "text": "Banyak perangkat terhubung atau ada unduhan besar yang sedang berjalan" },
+    { "id": "G14", "text": "Ada pemberitahuan gangguan dari ISP atau layanan sedang terisolir" },
+    { "id": "G15", "text": "Browser menampilkan galat DNS (DNS_PROBE_FINISHED_NXDOMAIN / DNS server not responding)" }
+  ],
+
+  "facts": [
+    { "id": "F01", "text": "Gangguan memengaruhi seluruh jaringan (bukan satu perangkat)" },
+    { "id": "F02", "text": "Gangguan terbatas pada satu perangkat pengguna" },
+    { "id": "F03", "text": "Gangguan terbatas pada media nirkabel (WiFi)" },
+    { "id": "F04", "text": "Indikasi gangguan pada tautan fisik/kabel LAN" }
+  ],
+
+  "conclusions": [
+    {
+      "id": "K01",
+      "name": "Catu daya modem/router bermasalah",
+      "description": "Adaptor, kabel daya, atau stop kontak tidak memberi daya sehingga perangkat jaringan mati.",
+      "solutions": [
+        "Periksa stop kontak dan kabel daya, coba stop kontak lain.",
+        "Pastikan adaptor asli dan berspesifikasi tegangan/arus yang sesuai.",
+        "Jika adaptor panas, berbau, atau menggembung, ganti adaptor baru."
+      ]
+    },
+    {
+      "id": "K02",
+      "name": "Gangguan dari penyedia layanan internet (ISP)",
+      "description": "Jalur WAN putus, ada gangguan di sisi ISP, atau layanan terisolir.",
+      "solutions": [
+        "Restart modem (cabut daya 30 detik) lalu tunggu hingga lampu WAN stabil.",
+        "Periksa kabel/serat optik menuju modem dari tekukan atau konektor longgar.",
+        "Hubungi layanan pelanggan ISP, tanyakan gangguan di area dan status tagihan."
+      ]
+    },
+    {
+      "id": "K03",
+      "name": "Masalah DNS",
+      "description": "Server DNS tidak merespons sehingga nama domain gagal diterjemahkan ke alamat IP.",
+      "solutions": [
+        "Ganti DNS di perangkat/router ke server publik (mis. 1.1.1.1 atau 8.8.8.8).",
+        "Bersihkan cache DNS (Windows: ipconfig /flushdns).",
+        "Restart router agar mengambil konfigurasi DNS terbaru dari ISP."
+      ]
+    },
+    {
+      "id": "K04",
+      "name": "Sinyal WiFi lemah atau terganggu",
+      "description": "Jarak, penghalang, atau interferensi kanal menurunkan kualitas sambungan nirkabel.",
+      "solutions": [
+        "Dekatkan perangkat ke router atau pindahkan router ke posisi yang lebih terbuka dan tinggi.",
+        "Ganti kanal WiFi atau gunakan pita 5 GHz untuk mengurangi interferensi.",
+        "Tambahkan access point atau repeater bila area cakupan luas."
+      ]
+    },
+    {
+      "id": "K05",
+      "name": "Bandwidth penuh (kongesti)",
+      "description": "Penggunaan bersamaan melebihi kapasitas pita lebar sehingga koneksi melambat.",
+      "solutions": [
+        "Hentikan unduhan/streaming besar yang tidak perlu.",
+        "Atur QoS atau batasi bandwidth per perangkat di router.",
+        "Pertimbangkan menaikkan paket kecepatan bila pemakaian memang tinggi."
+      ]
+    },
+    {
+      "id": "K06",
+      "name": "Konflik IP atau DHCP bermasalah",
+      "description": "Perangkat tidak mendapat alamat IP dari DHCP (169.254.x.x) atau alamatnya bentrok dengan perangkat lain.",
+      "solutions": [
+        "Restart router agar layanan DHCP berjalan ulang.",
+        "Di perangkat, lepas dan perbarui IP (ipconfig /release lalu /renew).",
+        "Hindari IP statis yang berada di rentang DHCP router."
+      ]
+    },
+    {
+      "id": "K07",
+      "name": "Kabel LAN atau port rusak",
+      "description": "Kabel putus, konektor longgar, atau port LAN rusak sehingga tautan fisik tidak terbentuk.",
+      "solutions": [
+        "Cabut dan pasang ulang kabel LAN di kedua ujung.",
+        "Coba kabel lain dan port LAN lain pada router.",
+        "Periksa konektor RJ45 dari kerusakan atau urutan kabel yang salah."
+      ]
+    },
+    {
+      "id": "K08",
+      "name": "Masalah pada perangkat pengguna (adapter/driver/pengaturan)",
+      "description": "Adapter jaringan, driver, atau pengaturan IP/proxy pada satu perangkat bermasalah.",
+      "solutions": [
+        "Matikan lalu nyalakan lagi WiFi atau Mode Pesawat, lalu restart perangkat.",
+        "Perbarui atau pasang ulang driver adapter jaringan.",
+        "Jalankan Network Troubleshooter dan periksa pengaturan proxy/VPN."
+      ]
+    }
+  ],
+
+  "rules": [
+    { "id": "R01", "if": ["G01"], "then": "F01", "cf": 0.90 },
+    { "id": "R02", "if": ["G05"], "then": "F01", "cf": 0.50 },
+    { "id": "R03", "if": ["G02"], "then": "F02", "cf": 0.90 },
+    { "id": "R04", "if": ["G12"], "then": "F03", "cf": 0.80 },
+    { "id": "R05", "if": ["G06"], "then": "F03", "cf": 0.60 },
+    { "id": "R06", "if": ["G11"], "then": "F04", "cf": 0.80 },
+    { "id": "R07", "if": ["G08"], "then": "F04", "cf": 0.40 },
+    { "id": "R08", "if": ["G04"], "then": "K01", "cf": 0.85 },
+    { "id": "R09", "if": ["G03"], "then": "K02", "cf": 0.60 },
+    { "id": "R10", "if": ["G14"], "then": "K02", "cf": 0.60 },
+    { "id": "R11", "if": ["G10"], "then": "K06", "cf": 0.80 },
+    { "id": "R12", "if": ["G15"], "then": "K03", "cf": 0.60 },
+    { "id": "R13", "if": ["G07"], "then": "K03", "cf": 0.80 },
+    { "id": "R14", "if": ["G07", "G15"], "then": "K03", "cf": 0.90 },
+    { "id": "R15", "if": ["G09"], "then": "K05", "cf": 0.50 },
+    { "id": "R16", "if": ["G13"], "then": "K05", "cf": 0.40 },
+    { "id": "R17", "if": ["G09", "G13"], "then": "K05", "cf": 0.85 },
+    { "id": "R18", "if": ["F01", "G04"], "then": "K01", "cf": 0.95 },
+    { "id": "R19", "if": ["F01", "G03"], "then": "K02", "cf": 0.90 },
+    { "id": "R20", "if": ["F01", "G14"], "then": "K02", "cf": 0.85 },
+    { "id": "R21", "if": ["F03", "G12"], "then": "K04", "cf": 0.85 },
+    { "id": "R22", "if": ["F03"], "then": "K04", "cf": 0.70 },
+    { "id": "R23", "if": ["F03", "G06"], "then": "K04", "cf": 0.80 },
+    { "id": "R24", "if": ["F04", "G11"], "then": "K07", "cf": 0.90 },
+    { "id": "R25", "if": ["F04"], "then": "K07", "cf": 0.75 },
+    { "id": "R26", "if": ["F02", "G05"], "then": "K08", "cf": 0.75 },
+    { "id": "R27", "if": ["F02"], "then": "K08", "cf": 0.65 }
+  ]
+}
