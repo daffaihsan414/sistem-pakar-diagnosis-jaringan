@@ -36,7 +36,7 @@ untuk menangani ketidakpastian, lalu menampilkan kesimpulan beserta alasan, atur
 
 ```bash
 # 1. Salin proyek
-git clone https://github.com/<username>/sistem-pakar-diagnosis-jaringan.git
+git clone https://github.com/<daffaihsan414>/sistem-pakar-diagnosis-jaringan.git
 cd sistem-pakar-diagnosis-jaringan
 
 # 2. Jalankan mode interaktif
